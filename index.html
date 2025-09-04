@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karaoke - Mengejar Mimpi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px #000;
+        }
+        audio {
+            margin-bottom: 30px;
+            outline: none;
+        }
+        .lyrics {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 2;
+            font-size: 20px;
+            background-color: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .highlight {
+            color: #00ffea;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mengejar Mimpi - Karaoke</h1>
+    <audio id="audio" controls>
+        <source src="https://www.dropbox.com/scl/fi/b08n08ehdpf8upz4gzmtz/Mengejar-mimpi_181611003.mp3?rlkey=fktmhi9ym4xw8z22jsw9is3us&st=6lz2n6fj&raw=1" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+    </audio>
+
+    <div class="lyrics" id="lyrics">
+        <div data-time="0">kini ku lihat lagi</div>
+        <div data-time="4">wajah, yang slalu ku rindu</div>
+        <div data-time="8">meskipun engkau telah pergi</div>
+        <div data-time="12">mungkin tak akan kembali</div>
+        <div data-time="16">aku disini, tetap disini sayangku</div>
+        <div data-time="20">aku masih rindu padamu</div>
+        <div data-time="24">aku masih sayang padamu</div>
+        <div data-time="28">meski kini cintamu bukan aku</div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const lines = document.querySelectorAll('#lyrics div');
+
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+            lines.forEach((line, index) => {
+                const time = parseFloat(line.getAttribute('data-time'));
+                const nextTime = index < lines.length - 1 ? parseFloat(lines[index + 1].getAttribute('data-time')) : Infinity;
+                if(currentTime >= time && currentTime < nextTime){
+                    line.classList.add('highlight');
+                } else {
+                    line.classList.remove('highlight');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
